@@ -1,0 +1,59 @@
+from django.shortcuts import render,redirect
+from django.views import View
+from shop.models import Product
+from cart.models import Cart
+class AddToCartView(View):
+    def get(self,request,i):
+        p=Product.objects.get(id=i)
+        u=request.user
+        try:
+            c=Cart.objects.get(user=u,product=p)
+            c.quantity +=1
+            c.save()
+        except:
+            c=Cart.objects.create(user=u,product=p,quantity=1)
+            c.save()
+        return redirect('cart:cartview')
+
+class RemoveFromCart(View):
+    def get(self,request,i):
+        p=Product.objects.get(id=i)
+        u=request.user
+        try:
+            c=Cart.objects.get(user=u,product=p)
+            if c.quantity >1:
+             c.quantity -=1
+             c.save()
+            else:
+                c.delete()
+        except:
+            c=Cart.objects.create(user=u,product=p,quantity=1)
+            c.save()
+        return redirect('cart:cartview')
+
+class DeleteFromCart(View):
+    def get(self,request,i):
+        p=Product.objects.get(id=i)
+        u=request.user
+        try:
+            c=Cart.objects.get(user=u,product=p)
+            c.delete()
+        except:
+           pass
+        return redirect('cart:cartview')
+
+
+class CartView(View):
+    def get(self,request):
+        u=request.user
+        c=Cart.objects.filter(user=u)
+        sum=0
+        for i in c:
+            sum=sum+i.subtotal()
+        print('sume',sum)
+        context={'cart':c,'subtotal':sum}
+        return render(request,'cart.html',context)
+
+class Checkout(View):
+    def get(self,request):
+        return render(request,'checkout.html')
