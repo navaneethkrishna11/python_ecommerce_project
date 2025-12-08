@@ -134,6 +134,7 @@
                                 <li class="nav-item"><a class="nav-link" href="{% url 'shop:addcategories' %}">AddCategories</a></li>
                                 <li class="nav-item"><a class="nav-link" href="{% url 'shop:addproducts' %}">AddProducts</a></li>
                             {% endif %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'cart:myorder' %}">Your Orders</a></li>
                             <li class="nav-item"><a class="nav-link" href="{% url 'shop:usrlogout' %}">Logout</a></li>
                         {% else %}
                             <li class="nav-item"><a class="nav-link" href="{% url 'shop:usrlogin' %}">Login</a></li>

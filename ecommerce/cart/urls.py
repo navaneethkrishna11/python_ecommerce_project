@@ -25,4 +25,6 @@ urlpatterns = [
     path('deletefromcart/<int:i>', views.DeleteFromCart.as_view(), name='deletefromcart'),
     path('cartview',views.CartView.as_view(),name='cartview'),
     path('checkout',views.Checkout.as_view(),name='checkout'),
+    path('myorder', views.MyOrder.as_view(), name='myorder'),
+    path('paymentsuccess',views.PaymentSuccess.as_view(),name='paymentsuccess')
 ]

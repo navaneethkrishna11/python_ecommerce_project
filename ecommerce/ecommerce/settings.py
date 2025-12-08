@@ -55,6 +55,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+LOGIN_URL='shop:usrlogin'
 ROOT_URLCONF = 'ecommerce.urls'
 import os
 TEMPLATES = [

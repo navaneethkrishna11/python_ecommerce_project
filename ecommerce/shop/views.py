@@ -3,6 +3,17 @@ from django.views import View
 from shop.models import Category,Product
 from shop.forms import RegisterForm,LoginForm,CategoryForm,ProductForm
 from django.contrib.auth import logout,authenticate,login
+from django.utils.decorators import  method_decorator
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
+
+def admin_required(fun):
+    def wrapper(request):
+        if not request.user.is_superuser:
+            return HttpResponse('not allwd')
+        else:
+           return fun(request)
+    return wrapper
 
 class CategoryView(View):
     def get(self,request):
@@ -60,6 +71,8 @@ class LogoutView(View):
         logout(request)
         return redirect('shop:usrlogin')
 
+# @method_decorator(login_required,name='dispatch')
+@method_decorator(admin_required, name='dispatch')
 class AddCategoryView(View):
     def get(self, request):
         form_instance = CategoryForm()
@@ -71,6 +84,7 @@ class AddCategoryView(View):
             form_instance.save()
             return render(request, 'addcategories.html')
 
+@method_decorator(login_required,name='dispatch')
 class AddProductsView(View):
     def get(self, request):
         form_instance = ProductForm()
